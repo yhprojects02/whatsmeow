@@ -1045,6 +1045,8 @@ func getEditAttribute(msg *waE2E.Message) types.EditAttribute {
 				return types.EditAttributeMessageEdit
 			}
 		}
+	case msg.PinInChatMessage != nil:
+		return types.EditAttributePinInChat
 	case msg.ReactionMessage != nil && msg.ReactionMessage.GetText() == RemoveReactionText:
 		return types.EditAttributeSenderRevoke
 	case msg.KeepInChatMessage != nil && msg.KeepInChatMessage.GetKey().GetFromMe() && msg.KeepInChatMessage.GetKeepType() == waE2E.KeepType_UNDO_KEEP_FOR_ALL:
